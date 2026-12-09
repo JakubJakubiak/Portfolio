@@ -28,9 +28,11 @@ export default function Hero() {
 
         <p className="mt-6 max-w-xl text-lg text-[var(--color-muted)]">
           Software and AI systems for industrial operational performance.
-          Python backend and full-stack engineering at Ennovation Technology
-          in Warsaw distributed IoT, time-series data architecture, LLM
-          integrations, and agentic tooling.
+          At Ennovation Technology in Warsaw I lead system architecture, from
+          OVH infrastructure to distributed IoT, and build across the stack:
+          ingest services in Rust that parse and search device data, Python
+          backends and IoT GUIs, time-series data, LLM integrations, and
+          agentic tooling.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-4">
