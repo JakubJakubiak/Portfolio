@@ -5,6 +5,9 @@ import { projects } from '../data/projects'
 import { track } from '../lib/track'
 import { GlassCard } from './liquid-glass/glass-card'
 
+// Dark glass tinted with the page's surface colour (--color-surface, the cards' old fill) instead of the kit's neutral grey.
+const CARD_GLASS = { dark: { tintColor: '#181b22' } }
+
 function ProjectCard({ project: p, index: i }) {
   const cardRef = useRef(null)
   const videoRef = useRef(null)
@@ -122,6 +125,8 @@ function ProjectCard({ project: p, index: i }) {
       )}
       <GlassCard
         live={live}
+        optics={CARD_GLASS}
+        tint={0.66}
         className="flex h-full min-h-[340px] flex-col justify-between overflow-hidden rounded-[24px] p-6 !text-[var(--color-text)]"
       >
       <div className="relative z-10">
