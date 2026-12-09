@@ -1,6 +1,10 @@
 import { lazy, Suspense } from 'react'
 import HeroBackground from './HeroBackground'
 import { track } from '../lib/track'
+import GlassLink from './GlassLink'
+
+// The original outline button's teal border, drawn by the glass itself (it covers the host's own border).
+const TEAL_RIM = { borderColor: '#4dd6c7', borderAlpha: 0.85, borderWidth: 1.2, dark: { borderColor: '#4dd6c7', borderAlpha: 0.85 } }
 
 const AgentPipeline = lazy(() => import('./AgentPipeline'))
 
@@ -12,7 +16,7 @@ export default function Hero() {
       <div className="relative z-10 max-w-5xl mx-auto w-full">
         <p className="font-mono text-sm text-[var(--color-teal)] mb-6">$ whoami</p>
 
-        <h1 className="font-[var(--font-display)] text-balance text-[13vw] leading-[0.95] md:text-[6.5rem] font-semibold tracking-tight">
+        <h1 className="text-balance text-[13vw] leading-[0.95] md:text-[6.5rem] font-semibold tracking-tight">
           Jakub
           <br />
           Jakubiak
@@ -30,20 +34,23 @@ export default function Hero() {
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <a
+          <GlassLink
             href="#ems"
+            material="tinted"
             onClick={() => track('select_content', { content_type: 'case', item_id: 'ems' })}
-            className="px-6 py-3 bg-[var(--color-amber)] text-[#0a0b0e] font-medium rounded-full hover:brightness-110 transition-all cursor-pointer"
+            className="bg-[var(--color-amber)] text-[#0a0b0e] font-medium!"
           >
             The 71× case
-          </a>
-          <a
+          </GlassLink>
+          <GlassLink
             href="#projects"
             onClick={() => track('select_content', { content_type: 'nav', item_id: 'projects' })}
-            className="px-6 py-3 border border-[var(--color-line)] rounded-full hover:border-[var(--color-teal)] hover:text-[var(--color-teal)] transition-colors cursor-pointer"
+            tint={0.08}
+            optics={TEAL_RIM}
+            className="border-[var(--color-teal)]/80! text-[var(--color-teal)]! font-medium!"
           >
             View projects
-          </a>
+          </GlassLink>
         </div>
       </div>
 

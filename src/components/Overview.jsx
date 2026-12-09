@@ -295,7 +295,7 @@ function SectionHead({ kicker, title, reduce }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.35, ease: 'easeOut' }}
-        className="font-[var(--font-display)] text-4xl md:text-5xl font-semibold tracking-tight text-balance"
+        className="text-4xl md:text-5xl font-semibold tracking-tight text-balance"
       >
         {title}
       </motion.h2>
@@ -327,7 +327,7 @@ export default function Overview() {
                   {item.code}
                 </span>
               </div>
-              <h3 className="font-[var(--font-display)] text-xl font-semibold mb-4">{item.title}</h3>
+              <h3 className="text-xl font-semibold mb-4">{item.title}</h3>
               <div className="mb-5 rounded-xl border border-[var(--color-line)] bg-[var(--color-bg)]/70 px-3 py-2">
                 <item.Diagram />
               </div>
@@ -356,7 +356,7 @@ export default function Overview() {
                 <p className="font-mono text-xs mb-3" style={{ color: item.accent }}>
                   {item.id}
                 </p>
-                <h3 className="font-[var(--font-display)] text-2xl font-semibold mb-3">{item.title}</h3>
+                <h3 className="text-2xl font-semibold mb-3">{item.title}</h3>
                 <div className="mb-4 rounded-xl border border-[var(--color-line)] bg-[var(--color-bg)]/70 px-3 py-2">
                   <item.Diagram />
                 </div>

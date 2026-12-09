@@ -1,5 +1,6 @@
 import { Mail } from 'lucide-react'
 import { track } from '../lib/track'
+import GlassLink from './GlassLink'
 
 const GithubIcon = (props) => (
   <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" {...props}>
@@ -36,7 +37,7 @@ export default function Contact() {
     <section id="contact" className="px-6 md:px-12 py-24 border-t border-[var(--color-line)]">
       <div className="max-w-5xl mx-auto text-center">
         <p className="font-mono text-sm text-[var(--color-teal)] mb-4">// contact</p>
-        <h2 className="font-[var(--font-display)] text-4xl md:text-6xl font-semibold text-balance mb-8">
+        <h2 className="text-4xl md:text-6xl font-semibold text-balance mb-8">
           Industrial systems, distributed infrastructure, or agentic LLM integrations.
           <br />
           Open to collaboration.
@@ -44,8 +45,10 @@ export default function Contact() {
 
         <div className="flex flex-wrap justify-center gap-3 mt-10">
           {links.map(({ label, href, icon: Icon, id }) => (
-            <a
+            <GlassLink
               key={label}
+              size="md"
+              icon={<Icon size={16} />}
               href={href}
               target="_blank"
               rel="noreferrer"
@@ -54,11 +57,9 @@ export default function Contact() {
                   ? track('generate_lead', { method: 'email' })
                   : track('select_content', { content_type: 'social', item_id: id })
               }
-              className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-[var(--color-line)] hover:border-[var(--color-amber)] hover:text-[var(--color-amber)] transition-colors cursor-pointer text-sm"
             >
-              <Icon size={16} />
               {label}
-            </a>
+            </GlassLink>
           ))}
         </div>
       </div>

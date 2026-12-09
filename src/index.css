@@ -265,3 +265,143 @@ body {
   transform-origin: left center;
   animation: focus-grow 0.8s ease-out both;
 }
+
+/* Liquid glass (see components/LiquidGlass.jsx) */
+.lg {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--lg-radius);
+  transform-origin: center;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.lg > .lg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.lg > .lg-rim,
+.lg > .lg-edge {
+  z-index: 30;
+}
+
+/* Edge rim: a thin ring that shows the backdrop brightened and saturated,
+   so it takes the colour of whatever sits behind that part of the edge. */
+.lg-edge {
+  padding: 1px;
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(6px) saturate(1.8) brightness(1.45);
+  backdrop-filter: blur(6px) saturate(1.8) brightness(1.45);
+  opacity: 0.85;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.lg > .lg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lg-backdrop {
+  background: var(--lg-tint, rgba(255, 255, 255, 0.04));
+  box-shadow:
+    0 10px 30px -8px rgba(0, 0, 0, 0.55),
+    0 1px 2px rgba(0, 0, 0, 0.45),
+    inset 0 8px 16px -10px rgba(255, 255, 255, 0.22),
+    inset 0 -10px 18px -12px rgba(255, 255, 255, 0.1);
+}
+
+/* Soft top sheen that follows the light. */
+.lg-sheen {
+  background: radial-gradient(
+    90% 70% at var(--lx, 30%) -10%,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0) 70%
+  );
+  transition: background-position 0.2s;
+}
+
+/* Rim: a 1px ring lit from the pointer side, dim on the far side. */
+.lg-rim {
+  padding: 1px;
+  background: radial-gradient(
+    140% 160% at var(--lx, 25%) var(--ly, 0%),
+    rgba(255, 255, 255, 0.85),
+    rgba(255, 255, 255, 0.22) 38%,
+    rgba(255, 255, 255, 0.06) 72%,
+    rgba(255, 255, 255, 0.18)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.75;
+  transition: opacity 0.3s;
+}
+
+.lg:hover > .lg-rim,
+.lg:focus-visible > .lg-rim {
+  opacity: 1;
+}
+
+/* Press light: a flash that rises fast at the touch point and fades slowly. */
+.lg-flash {
+  background: radial-gradient(
+    circle at var(--px, 50%) var(--py, 50%),
+    rgba(255, 255, 255, 0.38),
+    rgba(255, 255, 255, 0) 65%
+  );
+  opacity: 0;
+  transition: opacity 0.45s ease-out;
+}
+
+.lg[data-pressed] > .lg-flash {
+  opacity: 1;
+  transition-duration: 0.08s;
+}
+
+/* Soft colour behind the project cards, so their glass has something to bend.
+   Plain radial gradients, no CSS filter: the glass's page snapshot can draw those. */
+.projects-glow {
+  overflow: hidden;
+}
+
+.projects-glow > span {
+  position: absolute;
+  border-radius: 999px;
+}
+
+.projects-glow-a {
+  width: 60%;
+  height: 45%;
+  left: 0;
+  top: 20%;
+  background: radial-gradient(closest-side, rgba(255, 180, 84, 0.42), rgba(255, 180, 84, 0));
+}
+
+.projects-glow-b {
+  width: 60%;
+  height: 45%;
+  right: 0;
+  top: 45%;
+  background: radial-gradient(closest-side, rgba(77, 214, 199, 0.38), rgba(77, 214, 199, 0));
+}
+
+.projects-glow-c {
+  width: 50%;
+  height: 35%;
+  left: 25%;
+  bottom: 0;
+  background: radial-gradient(closest-side, rgba(140, 120, 255, 0.32), rgba(140, 120, 255, 0));
+}

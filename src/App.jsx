@@ -19,7 +19,7 @@ function Gate({ minHeight, children }) {
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)] font-[var(--font-body)] selection:bg-[var(--color-amber)]">
+    <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)] selection:bg-[var(--color-amber)]">
       <Nav />
       <main>
         <Hero />

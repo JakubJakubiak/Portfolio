@@ -29,7 +29,7 @@ export default function Stack() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.35, ease: 'easeOut' }}
-          className="font-[var(--font-display)] text-4xl md:text-5xl font-semibold mb-12"
+          className="text-4xl md:text-5xl font-semibold mb-12"
         >
           Tech stack
         </motion.h2>

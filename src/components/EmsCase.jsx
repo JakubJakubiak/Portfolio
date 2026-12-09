@@ -219,7 +219,7 @@ export default function EmsCase() {
           initial={reduce ? false : { opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="font-[var(--font-display)] text-4xl md:text-6xl font-semibold tracking-tight text-balance mb-5"
+          className="text-4xl md:text-6xl font-semibold tracking-tight text-balance mb-5"
         >
           19 seconds.
           <br />

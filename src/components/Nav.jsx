@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import LiquidGlass from './LiquidGlass'
 
 export default function Nav() {
   const barRef = useRef(null)
@@ -41,8 +42,15 @@ export default function Nav() {
           style={{ transform: 'scaleX(0)' }}
         />
       </div>
-      <nav className="flex items-center justify-between px-6 md:px-12 py-5 bg-[var(--color-bg)] md:bg-[var(--color-bg)]/80 md:backdrop-blur-sm">
-        <a href="/" className="flex items-center gap-2 font-[var(--font-display)] font-semibold text-lg tracking-tight">
+      <LiquidGlass
+        as="nav"
+        radius={999}
+        bezel={20}
+        elastic={false}
+        tint="rgba(14, 16, 20, 0.42)"
+        className="mx-3 md:mx-auto mt-3 max-w-5xl flex items-center justify-between px-5 md:px-8 py-3"
+      >
+        <a href="/" className="flex items-center gap-2 font-semibold text-lg tracking-tight">
           <img src="/logo-64.webp" alt="" width="28" height="28" className="size-7 shrink-0" />
           Jakub<span className="text-[var(--color-amber)]"></span>Jakubiak
         </a>
@@ -53,7 +61,7 @@ export default function Nav() {
           <a href="#stack" className="hover:text-[var(--color-text)] transition-colors cursor-pointer">stack</a>
           <a href="#contact" className="hover:text-[var(--color-text)] transition-colors cursor-pointer">contact</a>
         </div>
-      </nav>
+      </LiquidGlass>
     </header>
   )
 }

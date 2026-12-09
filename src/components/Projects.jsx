@@ -3,12 +3,27 @@ import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { projects } from '../data/projects'
 import { track } from '../lib/track'
+import { GlassCard } from './liquid-glass/glass-card'
 
 function ProjectCard({ project: p, index: i }) {
   const cardRef = useRef(null)
   const videoRef = useRef(null)
   const [mediaReady, setMediaReady] = useState(!p.video)
+  const [live, setLive] = useState(false)
+  const liveTimer = useRef(0)
   const hasMedia = Boolean(p.video || p.image)
+
+  // The glass repaints what is behind it every frame only while the preview moves:
+  // from hover until its 500 ms slide-out has finished.
+  const wake = () => {
+    clearTimeout(liveTimer.current)
+    if (hasMedia) setLive(true)
+  }
+  const rest = () => {
+    clearTimeout(liveTimer.current)
+    liveTimer.current = setTimeout(() => setLive(false), 650)
+  }
+  useEffect(() => () => clearTimeout(liveTimer.current), [])
 
   useEffect(() => {
     if (!p.video) return undefined
@@ -26,6 +41,7 @@ function ProjectCard({ project: p, index: i }) {
   }, [p.video])
 
   const playPreview = () => {
+    wake()
     const v = videoRef.current
     if (!v) return
     v.currentTime = 0
@@ -33,6 +49,7 @@ function ProjectCard({ project: p, index: i }) {
   }
 
   const pausePreview = () => {
+    rest()
     const v = videoRef.current
     if (!v) return
     v.pause()
@@ -40,7 +57,7 @@ function ProjectCard({ project: p, index: i }) {
   }
 
   const cardClass =
-    'group relative flex flex-col justify-between overflow-hidden p-6 rounded-2xl bg-[var(--color-surface)] border border-[var(--color-line)] hover:border-[var(--color-teal)]/60 transition-colors min-h-[340px]'
+    'group relative block overflow-hidden rounded-[24px] min-h-[340px]'
 
   const motionProps = {
     initial: { opacity: 0, y: 16 },
@@ -73,6 +90,40 @@ function ProjectCard({ project: p, index: i }) {
           }
         : { className: cardClass })}
     >
+      {hasMedia && (
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 top-[30%] translate-y-[110%] opacity-0 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 max-md:translate-y-0 max-md:opacity-100"
+          aria-hidden
+        >
+          {p.video ? (
+            mediaReady ? (
+              <video
+                ref={videoRef}
+                className="h-full w-full object-contain object-bottom"
+                src={p.video}
+                muted
+                loop
+                playsInline
+                preload="none"
+              />
+            ) : null
+          ) : (
+            <img
+              src={p.image}
+              alt=""
+              width="400"
+              height="800"
+              className="h-full w-full object-contain object-bottom"
+              loading="lazy"
+              decoding="async"
+            />
+          )}
+        </div>
+      )}
+      <GlassCard
+        live={live}
+        className="flex h-full min-h-[340px] flex-col justify-between overflow-hidden rounded-[24px] p-6 !text-[var(--color-text)]"
+      >
       <div className="relative z-10">
         <div className="flex items-center justify-between mb-4">
           <span
@@ -91,7 +142,7 @@ function ProjectCard({ project: p, index: i }) {
             />
           ) : null}
         </div>
-        <h3 className="font-[var(--font-display)] text-xl font-semibold mb-2">
+        <h3 className="text-xl font-semibold mb-2">
           {p.title}
         </h3>
         <p className="text-sm text-[var(--color-muted)] leading-relaxed max-w-[36ch]">
@@ -119,47 +170,23 @@ function ProjectCard({ project: p, index: i }) {
         <p className="font-mono text-xs text-[var(--color-muted)]">{p.metric}</p>
       </div>
 
-      {hasMedia && (
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 top-[42%] bg-[#0a0b0e] translate-y-[110%] opacity-0 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 max-md:translate-y-0 max-md:opacity-100"
-          aria-hidden
-        >
-          <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-[var(--color-surface)] to-transparent z-[1]" />
-          {p.video ? (
-            mediaReady ? (
-              <video
-                ref={videoRef}
-                className="h-full w-full object-contain object-bottom"
-                src={p.video}
-                muted
-                loop
-                playsInline
-                preload="none"
-              />
-            ) : null
-          ) : (
-            <img
-              src={p.image}
-              alt=""
-              width="400"
-              height="800"
-              className="h-full w-full object-contain object-bottom"
-              loading="lazy"
-              decoding="async"
-            />
-          )}
-        </div>
-      )}
+      </GlassCard>
     </Card>
   )
 }
 
 export default function Projects() {
   return (
-    <section id="projects" className="px-6 md:px-12 py-24 border-t border-[var(--color-line)]">
-      <div className="max-w-5xl mx-auto">
-        <div className="flex items-end justify-between mb-12 flex-wrap gap-4">
-          <h2 className="font-[var(--font-display)] text-4xl md:text-5xl font-semibold">
+    <section id="projects" className="px-6 md:px-12 py-24 border-t border-[var(--color-line)] overflow-x-clip">
+      <div className="relative max-w-5xl mx-auto">
+        <div className="projects-glow pointer-events-none absolute -inset-x-16 top-24 bottom-0" aria-hidden>
+          <span className="projects-glow-a" />
+          <span className="projects-glow-b" />
+          <span className="projects-glow-c" />
+        </div>
+
+        <div className="relative flex items-end justify-between mb-12 flex-wrap gap-4">
+          <h2 className="text-4xl md:text-5xl font-semibold">
             Projects
           </h2>
           <p className="font-mono text-sm text-[var(--color-muted)]">
@@ -167,7 +194,7 @@ export default function Projects() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-5">
+        <div className="relative grid md:grid-cols-2 gap-5">
           {projects.map((p, i) => (
             <ProjectCard key={p.id} project={p} index={i} />
           ))}
