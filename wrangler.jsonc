@@ -1,0 +1,12 @@
+// Cloudflare Workers static assets for jakubjakubiak.com.
+// Without this file `npx wrangler deploy` in Workers Builds runs wrangler's auto-setup,
+// which edits package.json and pnpm-workspace.yaml and fails. With it, deploy only uploads dist/.
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-12-07",
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths serve index.html, as the site already did.
+    "not_found_handling": "single-page-application"
+  }
+}
